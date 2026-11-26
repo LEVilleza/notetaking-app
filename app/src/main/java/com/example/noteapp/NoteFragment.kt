@@ -12,7 +12,10 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 
 class NoteFragment : Fragment() {
+
     private lateinit var viewModel: MyViewModel
+
+    private var editingNote: Note? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -30,49 +33,107 @@ class NoteFragment : Fragment() {
             false
         )
 
-        val date_text = view.findViewById<TextView>(R.id.noteDate_text)
-        val note_input = view.findViewById<EditText>(R.id.note_input)
-        val clear_button = view.findViewById<Button>(R.id.clearNote_button)
-        val save_button = view.findViewById<Button>(R.id.saveNote_button)
+        val dateText = view.findViewById<TextView>(
+            R.id.noteDate_text
+        )
+
+        val noteInput = view.findViewById<EditText>(
+            R.id.note_input
+        )
+
+        val clearButton = view.findViewById<Button>(
+            R.id.clearNote_button
+        )
+
+        val saveButton = view.findViewById<Button>(
+            R.id.saveNote_button
+        )
 
         viewModel.selectedDate.observe(viewLifecycleOwner) { date ->
-            date_text.text = if (date.isEmpty()) {
+
+            dateText.text = if (date.isEmpty()) {
                 "Selected date: None"
             } else {
                 "Selected date: $date"
             }
         }
 
-        clear_button.setOnClickListener {
-            note_input.text.clear()
+        viewModel.selectedNoteForEditing.observe(viewLifecycleOwner) { note ->
+
+            editingNote = note
+
+            if (note != null) {
+
+                noteInput.setText(note.content)
+
+                saveButton.text = "Update Note"
+
+            } else {
+
+                noteInput.text.clear()
+
+                saveButton.text = "Save Note"
+            }
         }
 
-        save_button.setOnClickListener {
+        clearButton.setOnClickListener {
+            noteInput.text.clear()
+        }
+
+        saveButton.setOnClickListener {
+
             val date = viewModel.selectedDate.value
-            val content = note_input.text.toString().trim()
+            val content = noteInput.text.toString().trim()
 
             if (date.isNullOrEmpty()) {
+
                 Toast.makeText(
                     requireContext(),
                     "Please select a date first.",
                     Toast.LENGTH_SHORT
                 ).show()
+
             } else if (content.isEmpty()) {
+
                 Toast.makeText(
                     requireContext(),
                     "Please enter a note.",
                     Toast.LENGTH_SHORT
                 ).show()
+
             } else {
-                viewModel.addNote(date, content)
 
-                note_input.text.clear()
+                val currentNote = editingNote
 
-                Toast.makeText(
-                    requireContext(),
-                    "Note saved successfully.",
-                    Toast.LENGTH_SHORT
-                ).show()
+                if (currentNote != null) {
+
+                    val updatedNote = currentNote.copy(
+                        date = date,
+                        content = content
+                    )
+
+                    viewModel.updateNote(updatedNote)
+
+                    viewModel.finishEditing()
+
+                    Toast.makeText(
+                        requireContext(),
+                        "Note updated successfully.",
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                } else {
+
+                    viewModel.addNote(date, content)
+
+                    Toast.makeText(
+                        requireContext(),
+                        "Note saved successfully.",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+
+                noteInput.text.clear()
             }
         }
 

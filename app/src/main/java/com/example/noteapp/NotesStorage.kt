@@ -3,7 +3,6 @@ package com.example.noteapp
 import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
-import java.util.UUID
 
 class NotesStorage(context: Context) {
 
@@ -12,18 +11,29 @@ class NotesStorage(context: Context) {
         Context.MODE_PRIVATE
     )
 
+    //Retrieve saved notes
     fun getNotes(): List<Note> {
+
         val notes = mutableListOf<Note>()
+
         val savedData = preferences.getString("notes", "[]")
         val jsonArray = JSONArray(savedData)
 
         for (i in 0 until jsonArray.length()) {
+
             val jsonObject = jsonArray.getJSONObject(i)
+
             notes.add(
                 Note(
                     id = jsonObject.getInt("id"),
                     date = jsonObject.getString("date"),
-                    content = jsonObject.getString("content")
+                    content = jsonObject.getString("content"),
+                    category = jsonObject.optString("category", "Other"),
+                    imageUri = if (jsonObject.isNull("imageUri")) {
+                        null
+                    } else {
+                        jsonObject.optString("imageUri")
+                    }
                 )
             )
         }
@@ -31,25 +41,67 @@ class NotesStorage(context: Context) {
         return notes
     }
 
-    fun addNote(date: String, content: String) {
+    //Add a new note
+    fun addNote(
+        date: String,
+        content: String,
+        category: String = "Other",
+        imageUri: String? = null
+    ) {
+
         val notes = getNotes()
 
-        val highestID = (notes.maxOfOrNull{it.id}?:0)
+        val nextId = (notes.maxOfOrNull { it.id } ?: 0) + 1
 
         val newNote = Note(
-            id = highestID+1,
+            id = nextId,
             date = date,
-            content = content
+            content = content,
+            category = category,
+            imageUri = imageUri
         )
 
-        val updatedNotes = notes + newNote
+        writeNotes(notes + newNote)
+    }
+
+    //Update existing note
+    fun updateNote(updatedNote: Note) {
+
+        val notes = getNotes().map { note ->
+
+            if (note.id == updatedNote.id) {
+                updatedNote
+            } else {
+                note
+            }
+        }
+
+        writeNotes(notes)
+    }
+
+    //Delete note using ID
+    fun deleteNote(noteId: Int) {
+
+        val notes = getNotes().filter { note ->
+            note.id != noteId
+        }
+
+        writeNotes(notes)
+    }
+
+    //Write note list to SharedPreferences
+    private fun writeNotes(notes: List<Note>) {
+
         val jsonArray = JSONArray()
 
-        for (note in updatedNotes) {
+        for (note in notes) {
+
             val jsonObject = JSONObject().apply {
                 put("id", note.id)
                 put("date", note.date)
                 put("content", note.content)
+                put("category", note.category)
+                put("imageUri", note.imageUri ?: JSONObject.NULL)
             }
 
             jsonArray.put(jsonObject)

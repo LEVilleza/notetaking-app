@@ -3,10 +3,12 @@ package com.example.noteapp
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
-class NoteListAdapter : RecyclerView.Adapter<NoteListAdapter.NoteViewHolder>() {
+class NoteListAdapter(private val onEditClick: (Note) -> Unit, private val onDeleteClick: (Int) -> Unit)
+    : RecyclerView.Adapter<NoteListAdapter.NoteViewHolder>() {
 
     private var notes = listOf<Note>()
 
@@ -14,6 +16,10 @@ class NoteListAdapter : RecyclerView.Adapter<NoteListAdapter.NoteViewHolder>() {
         val noteId: TextView = itemView.findViewById(R.id.noteItemId)
         val noteDate: TextView = itemView.findViewById(R.id.noteItemDate)
         val noteContent: TextView = itemView.findViewById(R.id.noteItemContent)
+
+        val editButton: Button = itemView.findViewById(R.id.editNoteButton)
+
+        val deleteButton: Button = itemView.findViewById(R.id.deleteNoteButton)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NoteViewHolder {
@@ -32,6 +38,14 @@ class NoteListAdapter : RecyclerView.Adapter<NoteListAdapter.NoteViewHolder>() {
         holder.noteId.text = "Note ID: ${note.id}"
         holder.noteDate.text = note.date
         holder.noteContent.text = note.content
+
+        holder.editButton.setOnClickListener {
+            onEditClick(note)
+        }
+
+        holder.deleteButton.setOnClickListener {
+            onDeleteClick(note.id)
+        }
     }
 
     override fun getItemCount(): Int {

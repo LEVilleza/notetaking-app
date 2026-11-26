@@ -14,6 +14,11 @@ class MyViewModel(application: Application) : AndroidViewModel(application) {
     val notesList: LiveData<List<Note>>
         get() = _notesList
 
+    private val _selectedNoteForEditing = MutableLiveData<Note?>(null)
+
+    val selectedNoteForEditing: LiveData<Note?>
+        get() = _selectedNoteForEditing
+
     private val noteStorage = NotesStorage(application)
 
     init {
@@ -28,8 +33,27 @@ class MyViewModel(application: Application) : AndroidViewModel(application) {
         _notesList.value = noteStorage.getNotes()
     }
 
-    fun addNote(date: String, content: String) {
-        noteStorage.addNote(date, content)
+    fun addNote(date: String, content: String, category: String = "Other", imageUri: String? = null) {
+        noteStorage.addNote(date, content, category, imageUri)
         loadNotes()
+    }
+
+    fun updateNote(note: Note) {
+        noteStorage.updateNote(note)
+        loadNotes()
+    }
+
+    fun deleteNote(noteId: Int) {
+        noteStorage.deleteNote(noteId)
+        loadNotes()
+    }
+
+    fun startEditing(note: Note) {
+        _selectedNoteForEditing.value = note
+        setSelectedDate(note.date)
+    }
+
+    fun finishEditing() {
+        _selectedNoteForEditing.value = null
     }
 }

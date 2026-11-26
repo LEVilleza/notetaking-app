@@ -1,5 +1,6 @@
 package com.example.noteapp
 
+import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,11 +10,12 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.viewpager2.widget.ViewPager2
 
 class NoteListFragment : Fragment() {
 
     private lateinit var viewModel: MyViewModel
-    private lateinit var notesAdapter: NoteListAdapter
+    private lateinit var noteListAdapter: NoteListAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -39,14 +41,27 @@ class NoteListFragment : Fragment() {
             R.id.emptyNotesText
         )
 
-        notesAdapter = NoteListAdapter()
+        noteListAdapter = NoteListAdapter(
+            onEditClick = { note ->
+                viewModel.startEditing(note)
+
+                val viewPager = requireActivity()
+                    .findViewById<ViewPager2>(R.id.pager)
+
+                viewPager.currentItem = 1
+            },
+
+            onDeleteClick = { noteId ->
+                showDeleteConfirmation(noteId)
+            }
+        )
 
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
-        recyclerView.adapter = notesAdapter
+        recyclerView.adapter = noteListAdapter
 
         viewModel.notesList.observe(viewLifecycleOwner) { notes ->
 
-            notesAdapter.updateNotes(notes)
+            noteListAdapter.updateNotes(notes)
 
             if (notes.isEmpty()) {
                 emptyText.visibility = View.VISIBLE
@@ -58,5 +73,19 @@ class NoteListFragment : Fragment() {
         }
 
         return view
+    }
+
+    private fun showDeleteConfirmation(noteId: Int) {
+
+        AlertDialog.Builder(requireContext())
+            .setTitle("Delete Note")
+            .setMessage("Are you sure you want to delete this note?")
+            .setPositiveButton("Delete") { _, _ ->
+
+                viewModel.deleteNote(noteId)
+
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
 }
