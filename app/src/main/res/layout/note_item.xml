@@ -24,6 +24,15 @@
         android:paddingTop="4dp" />
 
     <TextView
+        android:id="@+id/noteItemCategory"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Category: Other"
+        android:textSize="14sp"
+        android:textStyle="italic"
+        android:paddingTop="4dp" />
+
+    <TextView
         android:id="@+id/noteItemContent"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

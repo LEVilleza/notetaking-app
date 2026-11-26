@@ -91,11 +91,9 @@ class NotesStorage(context: Context) {
 
     //Write note list to SharedPreferences
     private fun writeNotes(notes: List<Note>) {
-
         val jsonArray = JSONArray()
 
         for (note in notes) {
-
             val jsonObject = JSONObject().apply {
                 put("id", note.id)
                 put("date", note.date)
@@ -103,7 +101,6 @@ class NotesStorage(context: Context) {
                 put("category", note.category)
                 put("imageUri", note.imageUri ?: JSONObject.NULL)
             }
-
             jsonArray.put(jsonObject)
         }
 

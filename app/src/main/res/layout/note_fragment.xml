@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -15,6 +16,18 @@
             android:text="Selected date: None"
             android:textSize="20sp"
             android:paddingBottom="16dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Category:"
+            android:textSize="16sp"
+            android:paddingBottom="4dp" />
+
+        <Spinner
+            android:id="@+id/noteCategory_spinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
 
         <EditText
             android:id="@+id/note_input"
@@ -36,5 +49,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Save Note" />
+
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -21,6 +21,18 @@
         android:inputType="text"
         android:singleLine="true" />
 
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Filter by category:"
+        android:textSize="14sp"
+        android:paddingTop="8dp" />
+
+    <Spinner
+        android:id="@+id/filterCategorySpinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
