@@ -1,0 +1,8 @@
+<resources>
+    <color name="app_background">#121212</color>
+    <color name="surface_color">#242424</color>
+    <color name="primary_text">#FFFFFF</color>
+    <color name="secondary_text">#BBBBBB</color>
+
+    <color name="accent_color">#FF7B1FA2</color>
+</resources>
