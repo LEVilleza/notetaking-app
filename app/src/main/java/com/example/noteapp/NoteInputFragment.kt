@@ -18,7 +18,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 
-class NoteFragment : Fragment() {
+class NoteInputFragment : Fragment() {
 
     private lateinit var viewModel: MyViewModel
     private var editingNote: Note? = null
@@ -63,7 +63,7 @@ class NoteFragment : Fragment() {
         )[MyViewModel::class.java]
 
         val view = inflater.inflate(
-            R.layout.note_fragment,
+            R.layout.note_input_fragment,
             container,
             false
         )

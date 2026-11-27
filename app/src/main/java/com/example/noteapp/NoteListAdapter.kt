@@ -21,8 +21,8 @@ class NoteListAdapter(
         val noteDate: TextView = itemView.findViewById(R.id.noteItemDate)
         val noteCategory: TextView = itemView.findViewById(R.id.noteItemCategory)
         val noteContent: TextView = itemView.findViewById(R.id.noteItemContent)
-        val editButton: Button = itemView.findViewById(R.id.editNoteButton)
-        val deleteButton: Button = itemView.findViewById(R.id.deleteNoteButton)
+        val editButton: Button = itemView.findViewById(R.id.editNote_button)
+        val deleteButton: Button = itemView.findViewById(R.id.deleteNote_button)
         val noteImage: ImageView = itemView.findViewById(R.id.noteItemImage)
     }
 

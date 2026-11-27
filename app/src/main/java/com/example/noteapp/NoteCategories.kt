@@ -3,6 +3,11 @@ package com.example.noteapp
 object NoteCategories {
     val categories = listOf(
         "Personal",
+        "Health",
+        "Productive",
+        "Fun",
+        "Uni",
+        "Work",
         "Other"
     )
 

@@ -11,10 +11,10 @@ class PageAdapter(fa: FragmentActivity, private val mNumOfTabs: Int) :
     }
     override fun createFragment(position: Int): Fragment {
         return when (position) {
-            0 -> DateFragment()
-            1 -> NoteFragment()
+            0 -> DatePickerFragment()
+            1 -> NoteInputFragment()
             2 -> NoteListFragment()
-            else -> DateFragment()
+            else -> DatePickerFragment()
         }
     }
 }
