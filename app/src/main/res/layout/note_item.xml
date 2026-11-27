@@ -40,6 +40,16 @@
         android:textSize="16sp"
         android:paddingTop="8dp" />
 
+    <ImageView
+        android:id="@+id/noteItemImage"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:layout_marginTop="8dp"
+        android:scaleType="fitCenter"
+        android:adjustViewBounds="true"
+        android:contentDescription="Attached note photo"
+        android:visibility="gone" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

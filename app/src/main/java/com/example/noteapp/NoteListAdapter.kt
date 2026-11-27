@@ -1,10 +1,12 @@
 
 package com.example.noteapp
 
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
@@ -21,6 +23,7 @@ class NoteListAdapter(
         val noteContent: TextView = itemView.findViewById(R.id.noteItemContent)
         val editButton: Button = itemView.findViewById(R.id.editNoteButton)
         val deleteButton: Button = itemView.findViewById(R.id.deleteNoteButton)
+        val noteImage: ImageView = itemView.findViewById(R.id.noteItemImage)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NoteViewHolder {
@@ -39,6 +42,20 @@ class NoteListAdapter(
         holder.noteDate.text = note.date
         holder.noteCategory.text = "Category: ${note.category}"
         holder.noteContent.text = note.content
+
+        //Display attached photo
+        if (note.imageUri.isNullOrEmpty()) {
+            holder.noteImage.setImageDrawable(null)
+            holder.noteImage.visibility = View.GONE
+        } else {
+            try {
+                holder.noteImage.setImageURI(Uri.parse(note.imageUri))
+                holder.noteImage.visibility = View.VISIBLE
+            } catch (e: Exception) {
+                holder.noteImage.setImageDrawable(null)
+                holder.noteImage.visibility = View.GONE
+            }
+        }
 
         holder.editButton.setOnClickListener {
             onEditClick(note)

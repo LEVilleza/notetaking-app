@@ -27,7 +27,7 @@ class NoteListFragment : Fragment() {
 
     private var searchQuery = ""
     private var selectedFilterDate: String? = null
-    private var selectedCategory = "All Categories"
+    private var selectedCategory = NoteCategories.ALL_CATEGORIES
 
     private lateinit var searchInput: EditText
     private lateinit var filterDateButton: Button
@@ -36,7 +36,7 @@ class NoteListFragment : Fragment() {
     private lateinit var emptyText: TextView
     private lateinit var recyclerView: RecyclerView
 
-    private val categories = listOf(NoteCategories.ALL_CATEGORIES) + NoteCategories.categories
+    private val categoryFilters = listOf(NoteCategories.ALL_CATEGORIES) + NoteCategories.categories
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -66,11 +66,11 @@ class NoteListFragment : Fragment() {
         emptyText = view.findViewById(R.id.emptyNotesText)
         recyclerView = view.findViewById(R.id.notesRecyclerView)
 
-        // Set up category dropdown.
+        //Set up category dropdown
         val categoryAdapter = ArrayAdapter(
             requireContext(),
             android.R.layout.simple_spinner_item,
-            categories
+            categoryFilters
         )
 
         categoryAdapter.setDropDownViewResource(
@@ -99,18 +99,18 @@ class NoteListFragment : Fragment() {
 
         recyclerView.adapter = noteListAdapter
 
-        // Observe saved notes.
+        //Observe saved notes
         viewModel.notesList.observe(viewLifecycleOwner) { notes ->
             filterNotes(notes)
         }
 
-        // Listen for search text changes.
+        //Listen for text input in search bar
         searchInput.addTextChangedListener { text ->
             searchQuery = text.toString()
             filterNotes(viewModel.notesList.value ?: emptyList())
         }
 
-        // Listen for category changes.
+        //Listen for category changes
         categorySpinner.onItemSelectedListener =
             object : android.widget.AdapterView.OnItemSelectedListener {
 
@@ -120,7 +120,7 @@ class NoteListFragment : Fragment() {
                     position: Int,
                     id: Long
                 ) {
-                    selectedCategory = categories[position]
+                    selectedCategory = categoryFilters[position]
                     updateFilterLabel()
                     filterNotes(viewModel.notesList.value ?: emptyList())
                 }
@@ -128,16 +128,15 @@ class NoteListFragment : Fragment() {
                 override fun onNothingSelected(
                     parent: android.widget.AdapterView<*>?
                 ) {
-                    // No action needed.
                 }
             }
 
-        // Open date picker.
+        //Open date picker
         filterDateButton.setOnClickListener {
             showDatePicker()
         }
 
-        // Clear all filters.
+        //Clear all filters
         clearFiltersButton.setOnClickListener {
             searchQuery = ""
             selectedFilterDate = null
@@ -226,7 +225,7 @@ class NoteListFragment : Fragment() {
             activeFilters.add("Date: $selectedFilterDate")
         }
 
-        if (selectedCategory != "All Categories") {
+        if (selectedCategory != NoteCategories.ALL_CATEGORIES) {
             activeFilters.add("Category: $selectedCategory")
         }
 

@@ -45,10 +45,6 @@ class DateFragment : Fragment() {
 
             dateDialog.show()
         }
-
-
-
-
         return view
     }
 }

@@ -39,6 +39,29 @@
             android:padding="12dp" />
 
         <Button
+            android:id="@+id/attachPhoto_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Attach Photo" />
+
+        <ImageView
+            android:id="@+id/photo_preview"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_margin="8dp"
+            android:scaleType="fitCenter"
+            android:adjustViewBounds="true"
+            android:contentDescription="Selected note photo"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/removePhoto_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Remove Photo"
+            android:visibility="gone" />
+
+        <Button
             android:id="@+id/clearNote_button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
